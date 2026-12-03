@@ -1,0 +1,19 @@
+.header {
+  max-width: 1440px;
+  margin: 0 auto;
+  display: flex;
+  align-items: stretch;
+  justify-content: space-between;
+  height: 59px;
+  padding-left: 20px;
+
+  background: white;
+}
+
+.headerBox {
+  width: 100%;
+  background: white;
+  position: sticky;
+  top: 0;
+  z-index: 100;
+}
