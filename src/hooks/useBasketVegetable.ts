@@ -43,7 +43,7 @@ export function useBasketVegetables() {
           ...prev,
           {
             id,
-            quantity: count,
+            quantity: count ?? 1,
           },
         ];
       }
