@@ -10,14 +10,15 @@ import {
   Center,
 } from "@mantine/core";
 
-import { useBasketContext } from "../model/context/BasketContext";
-import { useVegetables } from "../../../hooks/useVegetables";
+import { handleAdd, handleRemove } from "../../../store/slices/basketSlice";
 import { EmptyIcon } from "../../../shared/icon/EmptyIcon";
+import { useAppDispatch, useAppSelector } from "../../../store/hooks";
 
 export function BasketVegetables() {
-  const { vegetables: basket, handleAdd, handleRemove } = useBasketContext();
+  const dispatch = useAppDispatch();
+  const { vegetables: basket } = useAppSelector((state) => state.basket);
 
-  const { vegetables } = useVegetables();
+  const { vegetables } = useAppSelector((state) => state.vegetables);
 
   if (basket.length === 0) {
     return (
@@ -97,7 +98,7 @@ export function BasketVegetables() {
                     w={30}
                     h={30}
                     p={0}
-                    onClick={() => handleRemove(basketItem.id)}
+                    onClick={() => dispatch(handleRemove(basketItem.id))}
                   >
                     −
                   </Button>
@@ -110,7 +111,7 @@ export function BasketVegetables() {
                     w={30}
                     h={30}
                     p={0}
-                    onClick={() => handleAdd(basketItem.id)}
+                    onClick={() => dispatch(handleAdd({ id: basketItem.id }))}
                   >
                     +
                   </Button>

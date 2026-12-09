@@ -1,11 +1,18 @@
 import { Grid, Title } from "@mantine/core";
-import { useVegetables } from "../../hooks/useVegetables";
 import { VegetablesCard } from "../../vegetables/VegetablesCard";
 import { LoadingVegetables } from "../../vegetables/LoadingVegetables";
+import { useAppDispatch, useAppSelector } from "../../store/hooks";
+import { useEffect } from "react";
+import { fetchVegetables } from "../../store/slices/vegetablesSlice";
 
 export function VegetablesRender() {
-  const { vegetables, loading } = useVegetables();
+  const dispatch = useAppDispatch();
 
+  useEffect(() => {
+    dispatch(fetchVegetables());
+  }, [dispatch]);
+
+  const { vegetables, loading } = useAppSelector((state) => state.vegetables);
   return (
     <>
       <Title m="auto" maw={1440} pl={80} pt={60} pb={49} order={1}>

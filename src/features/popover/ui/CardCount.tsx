@@ -1,8 +1,8 @@
 import { Badge } from "@mantine/core";
-import { useBasketContext } from "../../basket/model/context/BasketContext";
+import { useAppSelector } from "../../../store/hooks";
 
 export function CardCount() {
-  const { vegetables } = useBasketContext();
+  const { vegetables } = useAppSelector((state) => state.basket);
   return (
     vegetables.length >= 1 && (
       <Badge color="white" c="black">

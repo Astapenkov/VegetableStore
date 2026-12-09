@@ -4,18 +4,19 @@ import userEvent from "@testing-library/user-event";
 import { MantineProvider } from "@mantine/core";
 
 import { Basket } from "./Basket";
-import { BasketProvider } from "../../basket/model/context/BasketContext";
+import { Provider } from "react-redux";
+import { store } from "../../../store/store";
 
 describe("Basket", () => {
   it("opens basket after clicking the button", async () => {
     const user = userEvent.setup();
 
     render(
-      <MantineProvider>
-        <BasketProvider>
+      <Provider store={store}>
+        <MantineProvider>
           <Basket />
-        </BasketProvider>
-      </MantineProvider>,
+        </MantineProvider>
+      </Provider>,
     );
 
     const button = screen.getByRole("button", {

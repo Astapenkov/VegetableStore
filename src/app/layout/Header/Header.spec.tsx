@@ -2,16 +2,17 @@ import { describe, it, expect } from "vitest";
 import { render, screen } from "@testing-library/react";
 import { MantineProvider } from "@mantine/core";
 import { Header } from "./Header";
-import { BasketProvider } from "../../../features/basket/model/context/BasketContext";
+import { Provider } from "react-redux";
+import { store } from "../../../store/store";
 
 describe("Header", () => {
   it("Display check", () => {
     render(
-      <MantineProvider>
-        <BasketProvider>
+      <Provider store={store}>
+        <MantineProvider>
           <Header />
-        </BasketProvider>
-      </MantineProvider>,
+        </MantineProvider>
+      </Provider>,
     );
 
     expect(screen.getByRole("banner")).toBeInTheDocument();

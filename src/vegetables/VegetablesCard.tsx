@@ -1,12 +1,13 @@
 import { type Vegetables } from "../shared/api/vegetables/vegetables.type";
 import { Card, Image, Text, Button, Group, Flex } from "@mantine/core";
 import { BasketIcon } from "../shared/icon/BasketIcon";
-import { useBasketContext } from "../features/basket/model/context/BasketContext";
+import { handleAdd } from "../store/slices/basketSlice";
 import { useCount } from "../hooks/useCount";
+import { useAppDispatch } from "../store/hooks";
 
 export function VegetablesCard({ id, name, price, image }: Vegetables) {
+  const dispatch = useAppDispatch();
   const [title, description] = name.split("-");
-  const { handleAdd } = useBasketContext();
   const { count, handleAddCount, handleRemoveCount } = useCount();
 
   return (
@@ -71,7 +72,7 @@ export function VegetablesCard({ id, name, price, image }: Vegetables) {
 
         <Button
           aria-label="Add card basket"
-          onClick={() => handleAdd(id, count)}
+          onClick={() => dispatch(handleAdd({ id, count }))}
           variant="light"
           color="green"
           size="md"
